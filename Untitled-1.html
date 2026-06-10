@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Landing + Login Page</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+/* Main container */
+.container {
+    display: flex;
+    height: 100vh;
+}
+
+/* Left Landing Section */
+.left {
+    flex: 1;
+    background: linear-gradient(to right, #4facfe, #00f2fe);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;    
+    padding: 20px;
+}
+
+.left h1 {
+    font-size: 40px;
+}
+
+.left p {
+    font-size: 18px;
+    max-width: 400px;
+}
+
+/* Right Login Section */
+.right {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-box {
+    width: 300px;
+}
+
+.login-box h2 {
+    text-align: center;
+}
+
+.input-box {
+    margin: 10px 0;
+}
+
+.input-box input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    background: #4facfe;
+    border: none;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #007bff;
+}
+
+/* Responsive */
+@media(max-width: 768px) {
+    .container {
+        flex-direction: column;
+    }
+}
+</style>
+
+<script>
+function validateLogin() {
+    var username = document.getElementById("username").value;
+    var password = document.getElementById("password").value;
+
+    if(username === "" || password === "") {
+        alert("Please fill all fields!");
+        return false;
+    }
+    return true;
+}
+</script>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Landing Section -->
+    <div class="left">
+        <h1>Welcome to Our System</h1>
+        <p>Manage doctor appointments, patient records, and healthcare services easily.</p>
+    </div>
+
+    <!-- Login Section -->
+    <div class="right">
+        <div class="login-box">
+            <h2>Login</h2>
+            <form action="login.php" method="post" onsubmit="return validateLogin()">
+                
+                <div class="input-box">
+                    <input type="text" id="username" name="username" placeholder="Username">
+                </div>
+
+                <div class="input-box">
+                    <input type="password" id="password" name="password" placeholder="Password">
+                </div>
+
+                <button type="submit">Login</button>
+
+            </form>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
